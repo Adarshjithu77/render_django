@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: renderapp
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn render.wsgi"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: render.settings
